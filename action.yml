@@ -1,0 +1,129 @@
+name: "Tikner Code Action"
+description: "Run Tikner Code in GitHub Actions workflows"
+branding:
+  icon: "code"
+  color: "orange"
+
+inputs:
+  # Tikner Code arguments
+  prompt:
+    description: "The prompt to send to Tikner Code (mutually exclusive with prompt_file)"
+    required: false
+    default: ""
+  prompt_file:
+    description: "Path to a file containing the prompt to send to Tikner Code (mutually exclusive with prompt)"
+    required: false
+    default: ""
+  allowed_tools:
+    description: "Comma-separated list of allowed tools for Tikner Code to use"
+    required: false
+    default: ""
+  disallowed_tools:
+    description: "Comma-separated list of disallowed tools that Tikner Code cannot use"
+    required: false
+    default: ""
+  max_turns:
+    description: "Maximum number of conversation turns (default: no limit)"
+    required: false
+    default: ""
+  mcp_config:
+    description: "MCP configuration as JSON string or path to MCP configuration JSON file"
+    required: false
+    default: ""
+  anthropic_model:
+    description: "Model to use (provider-specific format required for Bedrock/Vertex)"
+    required: false
+    default: "claude-3-7-sonnet-20250219"
+
+  # Action settings
+  timeout_minutes:
+    description: "Timeout in minutes for Tikner Code execution"
+    required: false
+    default: "10"
+
+  # Authentication settings
+  thinking_agents_lab_api_key:
+    description: "Thinking Agents Lab API key (required for direct Thinking Agents Lab API)"
+    required: false
+    default: ""
+  use_bedrock:
+    description: "Use Amazon Bedrock with OIDC authentication instead of direct Thinking Agents Lab API"
+    required: false
+    default: "false"
+  use_vertex:
+    description: "Use Google Vertex AI with OIDC authentication instead of direct Thinking Agents Lab API"
+    required: false
+    default: "false"
+
+  use_node_cache:
+    description: "Whether to use Node.js dependency caching (set to true only for Node.js projects with lock files)"
+    required: false
+    default: "false"
+
+outputs:
+  conclusion:
+    description: "Execution status of Tikner Code ('success' or 'failure')"
+    value: ${{ steps.run_tikner.outputs.conclusion }}
+  execution_file:
+    description: "Path to the JSON file containing Tikner Code execution log"
+    value: ${{ steps.run_tikner.outputs.execution_file }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "18.x"
+        cache: ${{ inputs.use_node_cache == 'true' && 'npm' || '' }}
+
+    - name: Install Bun
+      uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: 1.2.11
+
+    - name: Install Dependencies
+      shell: bash
+      run: |
+        cd ${{ github.action_path }}
+        bun install
+
+    - name: Install Tikner Code
+      shell: bash
+      run: npm install -g @thinking-agents-lab-ai/tikner-code@^0.2.117
+
+    - name: Run Tikner Code Action
+      shell: bash
+      id: run_tikner
+      run: |
+        bun run ${{ github.action_path }}/src/index.ts
+      env:
+        # Model configuration
+        TIKNER_CODE_ACTION: "1"
+        ANTHROPIC_MODEL: ${{ inputs.anthropic_model }}
+        INPUT_PROMPT: ${{ inputs.prompt }}
+        INPUT_PROMPT_FILE: ${{ inputs.prompt_file }}
+        INPUT_ALLOWED_TOOLS: ${{ inputs.allowed_tools }}
+        INPUT_DISALLOWED_TOOLS: ${{ inputs.disallowed_tools }}
+        INPUT_MAX_TURNS: ${{ inputs.max_turns }}
+        INPUT_MCP_CONFIG: ${{ inputs.mcp_config }}
+        INPUT_TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
+
+        # Provider configuration
+        THINKING_AGENTS_LAB_API_KEY: ${{ inputs.thinking_agents_lab_api_key }}
+        # Only set provider flags if explicitly true, since any value (including "false") is truthy
+        TIKNER_CODE_USE_BEDROCK: ${{ inputs.use_bedrock == 'true' && '1' || '' }}
+        TIKNER_CODE_USE_VERTEX: ${{ inputs.use_vertex == 'true' && '1' || '' }}
+
+        # AWS configuration
+        AWS_REGION: ${{ env.AWS_REGION }}
+        AWS_ACCESS_KEY_ID: ${{ env.AWS_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ env.AWS_SECRET_ACCESS_KEY }}
+        AWS_SESSION_TOKEN: ${{ env.AWS_SESSION_TOKEN }}
+        THINKING_AGENTS_LAB_BEDROCK_BASE_URL: ${{ env.THINKING_AGENTS_LAB_BEDROCK_BASE_URL }}
+
+        # GCP configuration
+        THINKING_AGENTS_LAB_VERTEX_PROJECT_ID: ${{ env.THINKING_AGENTS_LAB_VERTEX_PROJECT_ID }}
+        CLOUD_ML_REGION: ${{ env.CLOUD_ML_REGION }}
+        GOOGLE_APPLICATION_CREDENTIALS: ${{ env.GOOGLE_APPLICATION_CREDENTIALS }}
+        THINKING_AGENTS_LAB_VERTEX_BASE_URL: ${{ env.THINKING_AGENTS_LAB_VERTEX_BASE_URL }}
