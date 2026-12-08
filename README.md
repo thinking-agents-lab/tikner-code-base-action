@@ -16,7 +16,7 @@ This repository is a mirror of the `base-action` directory of tikner-code-action
     thinking_agents_lab_api_key: ${{ secrets.THINKING_AGENTS_LAB_API_KEY }}
 ```
 
-`thinking_agents_lab_api_key` is your Tikner key, the one `tikner login` takes. tikner sends its model calls to Tikner's proxy (`https://api.tikner.com`), whose address is built into the binary: there is nothing else to set. A provider's own key (OpenAI, Gemini...) is refused, and Bedrock and Vertex AI are not supported.
+`thinking_agents_lab_api_key` is your Tikner key, the one `tikner login` takes. tikner sends its model calls to Tikner's proxy (`https://api.thinkingagentslab.com`), whose address is built into the binary: there is nothing else to set. A provider's own key (OpenAI, Gemini...) is refused, and Bedrock and Vertex AI are not supported.
 
 ## Inputs
 

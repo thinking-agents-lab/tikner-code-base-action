@@ -116,5 +116,5 @@ runs:
         INPUT_SARIF_FILE: ${{ inputs.sarif_file }}
         INPUT_TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
 
-        # tikner reaches its models through Tikner's proxy (https://api.tikner.com) with this key
+        # tikner reaches its models through Tikner's proxy (https://api.thinkingagentslab.com) with this key
         THINKING_AGENTS_LAB_API_KEY: ${{ inputs.thinking_agents_lab_api_key }}

@@ -30,7 +30,7 @@ This is a GitHub Action that allows running Tikner Code within GitHub workflows.
 - Named pipes for IPC between prompt input and Tikner process
 - JSON streaming output format for execution logs
 - Composite action pattern to orchestrate multiple steps
-- One provider: Tikner's proxy (`https://api.tikner.com`, known to the tikner binary)
+- One provider: Tikner's proxy (`https://api.thinkingagentslab.com`, known to the tikner binary)
 
 ## Provider Authentication
 
