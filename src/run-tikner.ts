@@ -10,12 +10,14 @@ const execAsync = promisify(exec);
 const PIPE_PATH = "/tmp/tikner_prompt_pipe";
 const EXECUTION_FILE = "/tmp/tikner-execution-output.json";
 const BASE_ARGS = ["-p", "--verbose", "--output-format", "stream-json"];
+const NEEDS_INPUT = 2; // tikner's exit code when it asks questions before writing anything
 
 export type TiknerOptions = {
   allowedTools?: string;
   disallowedTools?: string;
   maxTurns?: string;
   mcpConfig?: string;
+  permissionMode?: string;
 };
 
 type PreparedConfig = {
@@ -40,6 +42,9 @@ export function prepareRunConfig(
   }
   if (options.mcpConfig) {
     tiknerArgs.push("--mcp-config", options.mcpConfig);
+  }
+  if (options.permissionMode) {
+    tiknerArgs.push("--permission-mode", options.permissionMode);
   }
 
   return {
@@ -205,8 +210,8 @@ export async function runTikner(promptPath: string, options: TiknerOptions) {
     // Ignore errors during cleanup
   }
 
-  // Set conclusion based on exit code
-  if (exitCode === 0) {
+  // Set conclusion based on exit code: 0 done, 2 tikner asks questions (not a failure), anything else failed
+  if (exitCode === 0 || exitCode === NEEDS_INPUT) {
     // Try to process the output and save execution metrics
     try {
       await writeFile("output.txt", output);
@@ -220,7 +225,10 @@ export async function runTikner(promptPath: string, options: TiknerOptions) {
       core.warning(`Failed to process output for execution metrics: ${e}`);
     }
 
-    core.setOutput("conclusion", "success");
+    core.setOutput(
+      "conclusion",
+      exitCode === NEEDS_INPUT ? "needs_input" : "success",
+    );
     core.setOutput("execution_file", EXECUTION_FILE);
   } else {
     core.setOutput("conclusion", "failure");

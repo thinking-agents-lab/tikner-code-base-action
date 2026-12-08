@@ -98,4 +98,13 @@ describe("prepareRunConfig", () => {
       "3",
     ]);
   });
+
+  test("should include the permission mode in command arguments", () => {
+    const prepared = prepareRunConfig("/tmp/test-prompt.txt", {
+      permissionMode: "acceptEdits",
+    });
+
+    expect(prepared.tiknerArgs).toContain("--permission-mode");
+    expect(prepared.tiknerArgs).toContain("acceptEdits");
+  });
 });
