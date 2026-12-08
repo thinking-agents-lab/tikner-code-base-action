@@ -153,7 +153,7 @@ export async function runTikner(promptPath: string, options: TiknerOptions) {
 
   // Wait for Tikner to finish with timeout
   const timeoutMs =
-    parseInt(process.env.INPUT_TIMEOUT_MINUTES || "10") * 60 * 1000;
+    parseInt(process.env.INPUT_TIMEOUT_MINUTES || "30") * 60 * 1000;
   const exitCode = await new Promise<number>((resolve) => {
     let resolved = false;
 

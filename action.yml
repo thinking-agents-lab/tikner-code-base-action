@@ -51,7 +51,7 @@ inputs:
   timeout_minutes:
     description: "Timeout in minutes for Tikner Code execution"
     required: false
-    default: "10"
+    default: "30"
 
   # Authentication settings
   thinking_agents_lab_api_key:

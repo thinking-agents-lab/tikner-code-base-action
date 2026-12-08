@@ -4,8 +4,6 @@ This GitHub Action runs [Tikner Code](https://github.com/thinking-agents-lab/tik
 
 For `@tikner` in issues and pull requests out of the box (progress comment, branch, pull request, review), use [tikner-code-action](https://github.com/thinking-agents-lab/tikner-code-action) instead.
 
-This repository is a mirror of the `base-action` directory of tikner-code-action ([MIRROR_DISCLAIMER.md](./MIRROR_DISCLAIMER.md)).
-
 ## Usage
 
 ```yaml
@@ -33,7 +31,7 @@ This repository is a mirror of the `base-action` directory of tikner-code-action
 | `mcp_config`                  |               | MCP servers, as JSON or a JSON file's path                                                                 |
 | `tikner_model`                |               | Put every agent on this model of Tikner's proxy. Empty: Tikner's own choice                                |
 | `tikner_version`              | `beta`        | The version or npm tag of `@thinking-agents-lab-ai/tikner-code` to install                                 |
-| `timeout_minutes`             | `10`          | Timeout for Tikner's run                                                                                   |
+| `timeout_minutes`             | `30`          | Timeout for Tikner's run                                                                                   |
 | `use_node_cache`              | `false`       | Cache Node.js dependencies (only for Node.js projects with lock files)                                     |
 
 ## Outputs
