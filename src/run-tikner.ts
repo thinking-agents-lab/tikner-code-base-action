@@ -222,7 +222,9 @@ export async function runTikner(promptPath: string, options: TiknerOptions) {
       await writeFile(OUTPUT_FILE, output);
 
       // Process the output into JSON and save to execution file
-      const { stdout: jsonOutput } = await execAsync(`jq -s '.' ${OUTPUT_FILE}`);
+      const { stdout: jsonOutput } = await execAsync(
+        `jq -s '.' ${OUTPUT_FILE}`,
+      );
       await writeFile(EXECUTION_FILE, jsonOutput);
 
       console.log(`Log saved to ${EXECUTION_FILE}`);
@@ -242,7 +244,9 @@ export async function runTikner(promptPath: string, options: TiknerOptions) {
     if (output) {
       try {
         await writeFile(OUTPUT_FILE, output);
-        const { stdout: jsonOutput } = await execAsync(`jq -s '.' ${OUTPUT_FILE}`);
+        const { stdout: jsonOutput } = await execAsync(
+          `jq -s '.' ${OUTPUT_FILE}`,
+        );
         await writeFile(EXECUTION_FILE, jsonOutput);
         core.setOutput("execution_file", EXECUTION_FILE);
       } catch (e) {
