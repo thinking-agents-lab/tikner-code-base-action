@@ -9,6 +9,7 @@ const execAsync = promisify(exec);
 
 const PIPE_PATH = "/tmp/tikner_prompt_pipe";
 const EXECUTION_FILE = "/tmp/tikner-execution-output.json";
+const OUTPUT_FILE = "/tmp/tikner-output.txt"; // the raw stream-json lines, outside the repository
 const BASE_ARGS = ["-p", "--verbose", "--output-format", "stream-json"];
 const NEEDS_INPUT = 2; // tikner's exit code when it asks questions before writing anything
 
@@ -218,10 +219,10 @@ export async function runTikner(promptPath: string, options: TiknerOptions) {
   if (exitCode === 0 || exitCode === NEEDS_INPUT) {
     // Try to process the output and save execution metrics
     try {
-      await writeFile("output.txt", output);
+      await writeFile(OUTPUT_FILE, output);
 
-      // Process output.txt into JSON and save to execution file
-      const { stdout: jsonOutput } = await execAsync("jq -s '.' output.txt");
+      // Process the output into JSON and save to execution file
+      const { stdout: jsonOutput } = await execAsync(`jq -s '.' ${OUTPUT_FILE}`);
       await writeFile(EXECUTION_FILE, jsonOutput);
 
       console.log(`Log saved to ${EXECUTION_FILE}`);
@@ -240,8 +241,8 @@ export async function runTikner(promptPath: string, options: TiknerOptions) {
     // Still try to save execution file if we have output
     if (output) {
       try {
-        await writeFile("output.txt", output);
-        const { stdout: jsonOutput } = await execAsync("jq -s '.' output.txt");
+        await writeFile(OUTPUT_FILE, output);
+        const { stdout: jsonOutput } = await execAsync(`jq -s '.' ${OUTPUT_FILE}`);
         await writeFile(EXECUTION_FILE, jsonOutput);
         core.setOutput("execution_file", EXECUTION_FILE);
       } catch (e) {

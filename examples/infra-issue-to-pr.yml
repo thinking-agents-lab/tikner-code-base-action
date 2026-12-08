@@ -59,7 +59,7 @@ jobs:
           NUMBER: ${{ github.event.issue.number }}
           TITLE: ${{ github.event.issue.title }}
         run: |
-          rm -f tikner.sarif output.txt
+          rm -f tikner.sarif
           if [ -z "$(git status --porcelain)" ]; then
             gh issue comment "$NUMBER" --body "Tikner wrote no file for this request."
             exit 0
