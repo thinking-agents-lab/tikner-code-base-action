@@ -18,6 +18,7 @@ export type TiknerOptions = {
   maxTurns?: string;
   mcpConfig?: string;
   permissionMode?: string;
+  sarifFile?: string;
 };
 
 type PreparedConfig = {
@@ -45,6 +46,9 @@ export function prepareRunConfig(
   }
   if (options.permissionMode) {
     tiknerArgs.push("--permission-mode", options.permissionMode);
+  }
+  if (options.sarifFile) {
+    tiknerArgs.push("--sarif", options.sarifFile);
   }
 
   return {

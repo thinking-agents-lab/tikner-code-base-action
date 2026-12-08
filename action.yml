@@ -34,6 +34,10 @@ inputs:
     description: "tikner's --permission-mode: acceptEdits, auto or bypassPermissions write the files; default, dontAsk or plan write nothing"
     required: false
     default: "acceptEdits"
+  sarif_file:
+    description: "Write the validation's findings to this file as SARIF (tikner --sarif), for GitHub code scanning"
+    required: false
+    default: ""
   tikner_model:
     description: "Put every agent on this model of Tikner's proxy (TIKNER_MODEL). Empty: Tikner's own choice"
     required: false
@@ -109,6 +113,7 @@ runs:
         INPUT_MAX_TURNS: ${{ inputs.max_turns }}
         INPUT_MCP_CONFIG: ${{ inputs.mcp_config }}
         INPUT_PERMISSION_MODE: ${{ inputs.permission_mode }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif_file }}
         INPUT_TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
 
         # tikner reaches its models through Tikner's proxy (https://api.tikner.com) with this key
