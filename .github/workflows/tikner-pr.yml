@@ -16,8 +16,10 @@ jobs:
       (github.event_name == 'issues' && contains(github.event.issue.body, '@tikner'))
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      id-token: write
+      contents: write # push the branch
+      issues: write # the progress comment
+      pull-requests: write # open the pull request
+      id-token: write # for the GitHub App token, once its server is online
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,7 +27,7 @@ jobs:
           fetch-depth: 1
 
       - name: Run Tikner PR Agent
-        uses: thinking-agents-lab/tikner-pr-action@main
+        uses: thinking-agents-lab/tikner-code-action@main
         with:
           timeout_minutes: "60"
           github_token: ${{ secrets.GITHUB_TOKEN }}

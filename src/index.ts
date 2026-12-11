@@ -19,6 +19,8 @@ async function run() {
       disallowedTools: process.env.INPUT_DISALLOWED_TOOLS,
       maxTurns: process.env.INPUT_MAX_TURNS,
       mcpConfig: process.env.INPUT_MCP_CONFIG,
+      permissionMode: process.env.INPUT_PERMISSION_MODE,
+      sarifFile: process.env.INPUT_SARIF_FILE,
     });
   } catch (error) {
     core.setFailed(`Action failed with error: ${error}`);

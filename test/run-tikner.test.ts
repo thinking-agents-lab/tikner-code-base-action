@@ -98,4 +98,22 @@ describe("prepareRunConfig", () => {
       "3",
     ]);
   });
+
+  test("should include the permission mode in command arguments", () => {
+    const prepared = prepareRunConfig("/tmp/test-prompt.txt", {
+      permissionMode: "acceptEdits",
+    });
+
+    expect(prepared.tiknerArgs).toContain("--permission-mode");
+    expect(prepared.tiknerArgs).toContain("acceptEdits");
+  });
+
+  test("should include the SARIF file in command arguments", () => {
+    const prepared = prepareRunConfig("/tmp/test-prompt.txt", {
+      sarifFile: "tikner.sarif",
+    });
+
+    expect(prepared.tiknerArgs).toContain("--sarif");
+    expect(prepared.tiknerArgs).toContain("tikner.sarif");
+  });
 });
