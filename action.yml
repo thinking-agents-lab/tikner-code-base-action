@@ -39,7 +39,7 @@ inputs:
     required: false
     default: ""
   tikner_model:
-    description: "Put every agent on this model of Tikner's proxy (TIKNER_MODEL). Empty: Tikner's own choice"
+    description: "A model available on the Tikner public LiteLLM proxy (TIKNER_MODEL). Empty: Tikner's own choice"
     required: false
     default: ""
   tikner_version:
@@ -55,13 +55,17 @@ inputs:
 
   # Authentication settings
   thinking_agents_lab_api_key:
-    description: "Your Tikner key (the one `tikner login` takes): the only key the action takes. tikner knows its proxy's address"
+    description: "Your Tikner key from the public LiteLLM proxy (the same key accepted by tikner login); provider keys are not supported"
     required: true
 
   use_node_cache:
     description: "Whether to use Node.js dependency caching (set to true only for Node.js projects with lock files)"
     required: false
     default: "false"
+  litellm_api_base:
+    description: "LiteLLM proxy address. Only the public Tikner proxy is accepted; this value defaults to and should remain https://api.thinkingagentslab.com"
+    required: false
+    default: "https://api.thinkingagentslab.com"
 
 outputs:
   conclusion:
@@ -118,3 +122,5 @@ runs:
 
         # tikner reaches its models through Tikner's proxy (https://api.thinkingagentslab.com) with this key
         THINKING_AGENTS_LAB_API_KEY: ${{ inputs.thinking_agents_lab_api_key }}
+        LITELLM_API_BASE: ${{ inputs.litellm_api_base }}
+        LITELLM_API_KEY: ${{ inputs.thinking_agents_lab_api_key }}
