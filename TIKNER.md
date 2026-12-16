@@ -30,12 +30,12 @@ This is a GitHub Action that allows running Tikner Code within GitHub workflows.
 - Named pipes for IPC between prompt input and Tikner process
 - JSON streaming output format for execution logs
 - Composite action pattern to orchestrate multiple steps
-- One provider: Tikner's proxy (`https://api.thinkingagentslab.com`, known to the tikner binary)
+- One provider: Tikner (the tikner binary knows where its models are)
 
 ## Provider Authentication
 
-The Tikner key, `thinking_agents_lab_api_key` (required). tikner sends its model calls to Tikner's proxy, whose
-address is built into the binary; a provider's own key (OpenAI, Gemini...) is refused. Bedrock and Vertex AI are not
+The Tikner key, `thinking_agents_lab_api_key` (required). tikner reaches its models with it (the binary knows
+where they are); a provider's own key (OpenAI, Gemini...) is refused. Bedrock and Vertex AI are not
 supported.
 
 ## Testing Strategy

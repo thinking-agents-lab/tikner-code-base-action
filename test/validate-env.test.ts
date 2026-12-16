@@ -9,7 +9,6 @@ describe("validateEnvironmentVariables", () => {
   beforeEach(() => {
     originalEnv = { ...process.env };
     delete process.env.THINKING_AGENTS_LAB_API_KEY;
-    delete process.env.LITELLM_API_BASE;
   });
 
   afterEach(() => {
@@ -24,14 +23,6 @@ describe("validateEnvironmentVariables", () => {
   test("fails without the Tikner key", () => {
     expect(() => validateEnvironmentVariables()).toThrow(
       "THINKING_AGENTS_LAB_API_KEY is required: your Tikner key.",
-    );
-  });
-
-  test("fails for a custom LiteLLM proxy", () => {
-    process.env.THINKING_AGENTS_LAB_API_KEY = "test-api-key";
-    process.env.LITELLM_API_BASE = "https://proxy.example.com";
-    expect(() => validateEnvironmentVariables()).toThrow(
-      "Only the public Tikner proxy is accepted",
     );
   });
 });

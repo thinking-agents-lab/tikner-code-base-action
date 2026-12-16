@@ -5,21 +5,15 @@ import { join } from "node:path";
 const action = readFileSync(join(import.meta.dir, "..", "action.yml"), "utf8");
 
 describe("Tikner 0.0.2 base action compatibility", () => {
-  test("uses the public LiteLLM proxy by default", () => {
-    expect(action).toContain("litellm_api_base:");
-    expect(action).toContain("https://api.thinkingagentslab.com");
-    expect(action).toContain("LITELLM_API_BASE:");
-    expect(action).toContain("LITELLM_API_KEY:");
+  test("passes only the Tikner key, no model address", () => {
+    expect(action).toContain("THINKING_AGENTS_LAB_API_KEY:");
+    expect(action).not.toMatch(/litellm|proxy/i);
   });
 
-  test("configures proxy key and public-proxy model inputs", () => {
-    expect(action).toContain("Your Tikner key from the public LiteLLM proxy");
+  test("configures the key and model inputs", () => {
     expect(action).toContain(
-      "A model available on the Tikner public LiteLLM proxy",
+      "Your Tikner key (the same key accepted by tikner login)",
     );
-  });
-
-  test("only accepts the public Tikner proxy", () => {
-    expect(action).toContain("Only the public Tikner proxy is accepted");
+    expect(action).toContain("A model offered by Tikner (TIKNER_MODEL)");
   });
 });
