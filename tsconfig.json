@@ -26,5 +26,7 @@
     "noPropertyAccessFromIndexSignature": false
   },
   "include": ["src/**/*", "test/**/*"],
-  "exclude": ["node_modules"]
+  // run-tikner-sdk.ts needs @thinking-agents-lab-ai/tikner-agent-sdk (not on npm yet);
+  // test/mcp-test is its own package, with its own dependencies.
+  "exclude": ["node_modules", "src/run-tikner-sdk.ts", "test/mcp-test"]
 }

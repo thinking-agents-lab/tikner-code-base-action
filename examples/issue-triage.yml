@@ -95,10 +95,10 @@ jobs:
           EOF
 
       - name: Run Tikner Code for Issue Triage
-        uses: thinking-agents-lab/tikner-code-base-action@beta
+        uses: thinking-agents-lab/tikner-code-base-action@main
         with:
           prompt_file: /tmp/tikner-prompts/triage-prompt.txt
           allowed_tools: "Bash(gh label list),mcp__github__get_issue,mcp__github__get_issue_comments,mcp__github__update_issue,mcp__github__search_issues,mcp__github__list_issues"
-          mcp_config_file: /tmp/mcp-config/mcp-servers.json
+          mcp_config: /tmp/mcp-config/mcp-servers.json
           timeout_minutes: "5"
           thinking_agents_lab_api_key: ${{ secrets.THINKING_AGENTS_LAB_API_KEY }}

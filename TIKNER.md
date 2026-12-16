@@ -30,13 +30,13 @@ This is a GitHub Action that allows running Tikner Code within GitHub workflows.
 - Named pipes for IPC between prompt input and Tikner process
 - JSON streaming output format for execution logs
 - Composite action pattern to orchestrate multiple steps
-- Provider-agnostic design supporting Thinking Agents Lab API, AWS Bedrock, and Google Vertex AI
+- One provider: Tikner (the tikner binary knows where its models are)
 
 ## Provider Authentication
 
-1. **Thinking Agents Lab API** (default): Requires API key via `thinking_agents_lab_api_key` input
-2. **AWS Bedrock**: Uses OIDC authentication when `use_bedrock: true`
-3. **Google Vertex AI**: Uses OIDC authentication when `use_vertex: true`
+The Tikner key, `thinking_agents_lab_api_key` (required). tikner reaches its models with it (the binary knows
+where they are); a provider's own key (OpenAI, Gemini...) is refused. Bedrock and Vertex AI are not
+supported.
 
 ## Testing Strategy
 
